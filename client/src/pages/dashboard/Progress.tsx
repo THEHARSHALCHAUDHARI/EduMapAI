@@ -309,7 +309,7 @@ const Progress = () => {
                             </span>
                           </div>
                           <div className="mt-2">
-                            <Progress value={area.masteryLevel} className="h-1.5" />
+                            <ProgressBar value={area.masteryLevel} className="h-1.5" />
                           </div>
                           <div className="mt-3 flex justify-end">
                             <Button
@@ -339,7 +339,7 @@ const Progress = () => {
                             </span>
                           </div>
                           <div className="mt-2">
-                            <Progress value={area.masteryLevel} className="h-1.5" />
+                            <ProgressBar value={area.masteryLevel} className="h-1.5" />
                           </div>
                           <div className="mt-3 flex justify-end">
                             <Button
