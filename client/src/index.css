@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Move imports before Tailwind directives in production */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css');
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --primary: 224 100% 65%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 15 100% 67%;
+  --secondary-foreground: 0 0% 9%;
+  --accent: 224 100% 98%;
+  --accent-foreground: 224 100% 65%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 224 100% 65%;
+  --success: 154 75% 47%;
+  --warning: 26 100% 63%;
+  --danger: 359 99% 62%;
+  --chart-1: 224 100% 65%;
+  --chart-2: 15 100% 67%;
+  --chart-3: 154 75% 47%;
+  --chart-4: 26 100% 63%;
+  --chart-5: 359 99% 62%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 0 0% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+  --popover: 0 0% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 0 0% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 0 0% 14.9%;
+  --input: 0 0% 14.9%;
+  --primary: 224 100% 65%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 15 100% 67%;
+  --secondary-foreground: 0 0% 9%;
+  --accent: 224 100% 15%;
+  --accent-foreground: 224 100% 70%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 224 100% 65%;
+  --success: 154 75% 47%;
+  --warning: 26 100% 63%;
+  --danger: 359 99% 62%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,380 @@
+/* These imports are temporarily commented out to resolve deprecation warnings */
+/* @import './variables.scss'; */
+/* @import './mixins.scss'; */
+
+// Global style resets and base styles
+html {
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: $color-neutral-800;
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  color: $color-neutral-900;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Custom utility classes
+.shadow-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.text-primary {
+  color: $color-primary;
+}
+
+.bg-primary {
+  background-color: $color-primary;
+}
+
+.border-primary {
+  border-color: $color-primary;
+}
+
+.font-poppins {
+  font-family: $font-family-heading;
+}
+
+.font-inter {
+  font-family: $font-family-sans;
+}
+
+// Animation classes
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  @include fade-in;
+}
+
+.animate-scale-in {
+  @include scale-in;
+}
+
+// Education content section styles
+.prose {
+  max-width: 65ch;
+  
+  h1, h2, h3, h4 {
+    color: $color-neutral-900;
+    font-weight: $font-weight-semibold;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  
+  h1 {
+    font-size: $font-size-3xl;
+  }
+  
+  h2 {
+    font-size: $font-size-2xl;
+  }
+  
+  h3 {
+    font-size: $font-size-xl;
+  }
+  
+  h4 {
+    font-size: $font-size-lg;
+  }
+  
+  p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    line-height: 1.7;
+  }
+  
+  a {
+    color: $color-primary;
+    text-decoration: underline;
+    
+    &:hover {
+      text-decoration: none;
+    }
+  }
+  
+  ul, ol {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    padding-left: 1.5em;
+    
+    li {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+  }
+  
+  blockquote {
+    border-left: 4px solid $color-primary-light;
+    margin-left: 0;
+    padding-left: 1em;
+    font-style: italic;
+    color: $color-neutral-700;
+  }
+  
+  code {
+    font-family: monospace;
+    background-color: $color-neutral-100;
+    padding: 0.2em 0.4em;
+    border-radius: $border-radius-sm;
+    font-size: 0.9em;
+  }
+  
+  pre {
+    background-color: $color-neutral-100;
+    padding: 1em;
+    border-radius: $border-radius-md;
+    overflow-x: auto;
+    
+    code {
+      background-color: transparent;
+      padding: 0;
+    }
+  }
+  
+  img {
+    margin-top: 2em;
+    margin-bottom: 2em;
+    border-radius: $border-radius-lg;
+  }
+  
+  hr {
+    border: 0;
+    border-top: 1px solid $color-neutral-300;
+    margin-top: 2em;
+    margin-bottom: 2em;
+  }
+  
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 2em;
+    margin-bottom: 2em;
+    
+    th {
+      background-color: $color-neutral-100;
+      font-weight: $font-weight-semibold;
+      text-align: left;
+      padding: 0.75em 1em;
+    }
+    
+    td {
+      padding: 0.75em 1em;
+      border-top: 1px solid $color-neutral-200;
+      vertical-align: top;
+    }
+    
+    tr:nth-child(even) {
+      background-color: $color-neutral-50;
+    }
+  }
+}
+
+// Content card styles
+.content-card {
+  @include card;
+  padding: $spacing-6;
+  margin-bottom: $spacing-6;
+  
+  h3 {
+    margin-top: 0;
+    margin-bottom: $spacing-3;
+  }
+}
+
+// Dashboard components
+.dashboard-stat {
+  padding: $spacing-4;
+  border-radius: $border-radius-lg;
+  background-color: white;
+  
+  .stat-title {
+    font-size: $font-size-sm;
+    color: $color-neutral-600;
+    margin-bottom: $spacing-2;
+  }
+  
+  .stat-value {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-neutral-900;
+  }
+  
+  .stat-description {
+    font-size: $font-size-xs;
+    color: $color-neutral-600;
+    margin-top: $spacing-2;
+  }
+}
+
+// AI features section
+.ai-feature-card {
+  background-color: rgba(white, 0.1);
+  backdrop-filter: blur(4px);
+  border-radius: $border-radius-lg;
+  padding: $spacing-6;
+  transition: $transition-base;
+  
+  &:hover {
+    background-color: rgba(white, 0.2);
+  }
+  
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(white, 0.2);
+    border-radius: $border-radius-full;
+    @include flex-center;
+    margin-bottom: $spacing-4;
+    
+    i {
+      font-size: $font-size-2xl;
+      color: white;
+    }
+  }
+  
+  h3 {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: white;
+    margin-bottom: $spacing-3;
+  }
+  
+  p {
+    color: rgba(white, 0.8);
+    line-height: 1.6;
+  }
+}
+
+// Education browse components
+.subject-card {
+  background-color: white;
+  border-radius: $border-radius-lg;
+  border: 1px solid $color-neutral-200;
+  padding: $spacing-6;
+  transition: $transition-base;
+  transform: translateY(0);
+  
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
+  }
+  
+  .subject-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: $border-radius-full;
+    @include flex-center;
+    margin-bottom: $spacing-4;
+    
+    &.math {
+      background-color: rgba($color-primary, 0.1);
+      color: $color-primary;
+    }
+    
+    &.physics {
+      background-color: rgba(#3B82F6, 0.1);
+      color: #3B82F6;
+    }
+    
+    &.chemistry {
+      background-color: rgba(#10B981, 0.1);
+      color: #10B981;
+    }
+    
+    &.biology {
+      background-color: rgba(#8B5CF6, 0.1);
+      color: #8B5CF6;
+    }
+    
+    i {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  h4 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-2;
+  }
+  
+  p {
+    color: $color-neutral-600;
+    margin-bottom: $spacing-4;
+    line-height: 1.5;
+  }
+  
+  .explore-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-primary;
+    display: flex;
+    align-items: center;
+    
+    i {
+      margin-left: $spacing-2;
+      transition: transform 0.2s ease;
+    }
+    
+    &:hover i {
+      transform: translateX(4px);
+    }
+  }
+}
+
+// Make content areas scrollable when needed
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+}
