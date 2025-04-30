@@ -15,6 +15,8 @@ import {
   studyPlanTasks, type StudyPlanTask, type InsertStudyPlanTask,
   aiRecommendations, type AiRecommendation, type InsertAiRecommendation
 } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 // modify the interface with any CRUD methods
 // you might need
@@ -1205,4 +1207,408 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// We're now using database storage instead of memory storage
+
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  async updateUserLastLogin(userId: number): Promise<User> {
+    const now = new Date();
+    const [user] = await db
+      .update(users)
+      .set({ lastLogin: now })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async getAllBoards(): Promise<Board[]> {
+    return await db.select().from(boards);
+  }
+
+  async getBoard(id: number): Promise<Board | undefined> {
+    const [board] = await db.select().from(boards).where(eq(boards.id, id));
+    return board || undefined;
+  }
+
+  async createBoard(boardData: InsertBoard): Promise<Board> {
+    const [board] = await db
+      .insert(boards)
+      .values(boardData)
+      .returning();
+    return board;
+  }
+
+  async getMediumsByBoardId(boardId: number): Promise<Medium[]> {
+    return await db.select().from(mediums).where(eq(mediums.boardId, boardId));
+  }
+
+  async getMedium(id: number): Promise<Medium | undefined> {
+    const [medium] = await db.select().from(mediums).where(eq(mediums.id, id));
+    return medium || undefined;
+  }
+
+  async createMedium(mediumData: InsertMedium): Promise<Medium> {
+    const [medium] = await db
+      .insert(mediums)
+      .values(mediumData)
+      .returning();
+    return medium;
+  }
+
+  async getStandardsByMediumId(mediumId: number): Promise<Standard[]> {
+    return await db.select().from(standards).where(eq(standards.mediumId, mediumId));
+  }
+
+  async getStandard(id: number): Promise<Standard | undefined> {
+    const [standard] = await db.select().from(standards).where(eq(standards.id, id));
+    return standard || undefined;
+  }
+
+  async createStandard(standardData: InsertStandard): Promise<Standard> {
+    const [standard] = await db
+      .insert(standards)
+      .values(standardData)
+      .returning();
+    return standard;
+  }
+
+  async getSemestersByStandardId(standardId: number): Promise<Semester[]> {
+    return await db.select().from(semesters).where(eq(semesters.standardId, standardId));
+  }
+
+  async getSemester(id: number): Promise<Semester | undefined> {
+    const [semester] = await db.select().from(semesters).where(eq(semesters.id, id));
+    return semester || undefined;
+  }
+
+  async createSemester(semesterData: InsertSemester): Promise<Semester> {
+    const [semester] = await db
+      .insert(semesters)
+      .values(semesterData)
+      .returning();
+    return semester;
+  }
+
+  async getSubjectsByStandardId(standardId: number): Promise<Subject[]> {
+    return await db.select().from(subjects).where(eq(subjects.standardId, standardId));
+  }
+
+  async getSubjectsByStandardAndSemester(standardId: number, semesterId: number): Promise<Subject[]> {
+    return await db.select().from(subjects)
+      .where(eq(subjects.standardId, standardId))
+      .where(eq(subjects.semesterId, semesterId));
+  }
+
+  async getSubject(id: number): Promise<Subject | undefined> {
+    const [subject] = await db.select().from(subjects).where(eq(subjects.id, id));
+    return subject || undefined;
+  }
+
+  async createSubject(subjectData: InsertSubject): Promise<Subject> {
+    const [subject] = await db
+      .insert(subjects)
+      .values(subjectData)
+      .returning();
+    return subject;
+  }
+
+  async getFilteredSubjects(filters: {
+    boardName?: string;
+    mediumName?: string;
+    standardName?: string;
+    semesterName?: string;
+    subjectName?: string;
+  }): Promise<any[]> {
+    // For complex queries like this, we need to use SQL directly or build a more complex query
+    // This is a simplified implementation
+    const allSubjects = await db.select({
+      subject: subjects,
+      board: boards,
+      medium: mediums,
+      standard: standards,
+      semester: semesters
+    })
+    .from(subjects)
+    .leftJoin(standards, eq(subjects.standardId, standards.id))
+    .leftJoin(mediums, eq(standards.mediumId, mediums.id))
+    .leftJoin(boards, eq(mediums.boardId, boards.id))
+    .leftJoin(semesters, eq(subjects.semesterId, semesters.id));
+
+    // Filter results manually
+    return allSubjects.filter(result => {
+      if (filters.boardName && result.board.name !== filters.boardName) return false;
+      if (filters.mediumName && result.medium.name !== filters.mediumName) return false;
+      if (filters.standardName && result.standard.name !== filters.standardName) return false;
+      if (filters.semesterName && result.semester && result.semester.name !== filters.semesterName) return false;
+      if (filters.subjectName && result.subject.name !== filters.subjectName) return false;
+      return true;
+    });
+  }
+
+  async getChaptersBySubjectId(subjectId: number): Promise<Chapter[]> {
+    return await db.select().from(chapters).where(eq(chapters.subjectId, subjectId));
+  }
+
+  async getChapter(id: number): Promise<Chapter | undefined> {
+    const [chapter] = await db.select().from(chapters).where(eq(chapters.id, id));
+    return chapter || undefined;
+  }
+
+  async getChapterWithContent(id: number): Promise<any | undefined> {
+    const chapter = await this.getChapter(id);
+    if (!chapter) return undefined;
+
+    const content = await db.select().from(contentItems).where(eq(contentItems.chapterId, id));
+    return {
+      ...chapter,
+      content
+    };
+  }
+
+  async createChapter(chapterData: InsertChapter): Promise<Chapter> {
+    const [chapter] = await db
+      .insert(chapters)
+      .values(chapterData)
+      .returning();
+    return chapter;
+  }
+
+  async getContentItem(id: number): Promise<ContentItem | undefined> {
+    const [contentItem] = await db.select().from(contentItems).where(eq(contentItems.id, id));
+    return contentItem || undefined;
+  }
+
+  async createContentItem(contentItemData: InsertContentItem): Promise<ContentItem> {
+    const [contentItem] = await db
+      .insert(contentItems)
+      .values(contentItemData)
+      .returning();
+    return contentItem;
+  }
+
+  async getUserProgress(userId: number): Promise<any> {
+    const progress = await db.select().from(userProgress).where(eq(userProgress.userId, userId));
+    
+    // Group progress by subject
+    const progressBySubject: Record<number, { completed: number, total: number }> = {};
+    
+    for (const p of progress) {
+      if (!progressBySubject[p.subjectId]) {
+        progressBySubject[p.subjectId] = { completed: 0, total: 0 };
+      }
+      
+      progressBySubject[p.subjectId].total++;
+      if (p.completed) {
+        progressBySubject[p.subjectId].completed++;
+      }
+    }
+    
+    return progressBySubject;
+  }
+
+  async updateUserProgress(progressData: InsertUserProgress): Promise<UserProgress> {
+    // Check if a progress record already exists
+    const [existingProgress] = await db.select()
+      .from(userProgress)
+      .where(eq(userProgress.userId, progressData.userId))
+      .where(eq(userProgress.contentItemId, progressData.contentItemId));
+    
+    if (existingProgress) {
+      // Update existing record
+      const [updatedProgress] = await db.update(userProgress)
+        .set(progressData)
+        .where(eq(userProgress.id, existingProgress.id))
+        .returning();
+      return updatedProgress;
+    } else {
+      // Create new record
+      const [newProgress] = await db.insert(userProgress)
+        .values(progressData)
+        .returning();
+      return newProgress;
+    }
+  }
+
+  async getDetailedProgressData(userId: number): Promise<any> {
+    const userProgressData = await db.select({
+      progress: userProgress,
+      content: contentItems,
+      chapter: chapters,
+      subject: subjects
+    })
+    .from(userProgress)
+    .where(eq(userProgress.userId, userId))
+    .leftJoin(contentItems, eq(userProgress.contentItemId, contentItems.id))
+    .leftJoin(chapters, eq(contentItems.chapterId, chapters.id))
+    .leftJoin(subjects, eq(chapters.subjectId, subjects.id));
+    
+    // Group and organize the data
+    const subjects: Record<number, any> = {};
+    
+    userProgressData.forEach(data => {
+      const subjectId = data.subject.id;
+      if (!subjects[subjectId]) {
+        subjects[subjectId] = {
+          id: subjectId,
+          name: data.subject.name,
+          chapters: {},
+          totalItems: 0,
+          completedItems: 0
+        };
+      }
+      
+      const chapterId = data.chapter.id;
+      if (!subjects[subjectId].chapters[chapterId]) {
+        subjects[subjectId].chapters[chapterId] = {
+          id: chapterId,
+          name: data.chapter.name,
+          items: [],
+          totalItems: 0,
+          completedItems: 0
+        };
+      }
+      
+      subjects[subjectId].chapters[chapterId].items.push({
+        id: data.content.id,
+        name: data.content.title,
+        completed: data.progress.completed,
+        score: data.progress.score
+      });
+      
+      subjects[subjectId].totalItems++;
+      subjects[subjectId].chapters[chapterId].totalItems++;
+      
+      if (data.progress.completed) {
+        subjects[subjectId].completedItems++;
+        subjects[subjectId].chapters[chapterId].completedItems++;
+      }
+    });
+    
+    return Object.values(subjects);
+  }
+
+  async recordLearningPattern(patternData: InsertUserLearningPattern): Promise<UserLearningPattern> {
+    const [pattern] = await db
+      .insert(userLearningPatterns)
+      .values(patternData)
+      .returning();
+    return pattern;
+  }
+
+  async getDashboardData(userId: number): Promise<any> {
+    // Get user progress
+    const progress = await this.getDetailedProgressData(userId);
+    
+    // Get recent activity
+    const recentActivity = await db.select({
+      pattern: userLearningPatterns,
+      subject: subjects,
+      chapter: chapters
+    })
+    .from(userLearningPatterns)
+    .where(eq(userLearningPatterns.userId, userId))
+    .leftJoin(subjects, eq(userLearningPatterns.subjectId, subjects.id))
+    .leftJoin(chapters, eq(userLearningPatterns.chapterId, chapters.id))
+    .orderBy(userLearningPatterns.timestamp)
+    .limit(10);
+    
+    // Get upcoming exams
+    const upcomingExams = await db.select()
+      .from(exams)
+      .where(eq(exams.userId, userId))
+      .where(eq(exams.date > new Date(), true))
+      .orderBy(exams.date);
+    
+    // Get AI recommendations
+    const recommendations = await db.select()
+      .from(aiRecommendations)
+      .where(eq(aiRecommendations.userId, userId))
+      .orderBy(aiRecommendations.createdAt);
+    
+    return {
+      progress,
+      recentActivity,
+      upcomingExams,
+      recommendations
+    };
+  }
+
+  async getPlannerData(userId: number): Promise<any> {
+    const studyPlans = await db.select()
+      .from(studyPlans)
+      .where(eq(studyPlans.userId, userId));
+    
+    const studyPlanIds = studyPlans.map(plan => plan.id);
+    
+    const tasks = await db.select()
+      .from(studyPlanTasks)
+      .where(
+        "studyPlanId",
+        "in",
+        studyPlanIds
+      );
+    
+    // Group tasks by study plan
+    const plannerData = studyPlans.map(plan => ({
+      ...plan,
+      tasks: tasks.filter(task => task.studyPlanId === plan.id)
+    }));
+    
+    return plannerData;
+  }
+
+  async getUserExams(userId: number): Promise<Exam[]> {
+    return await db.select().from(exams).where(eq(exams.userId, userId));
+  }
+
+  async createExam(examData: Partial<InsertExam> & { userId: number; date: Date }): Promise<Exam> {
+    const [exam] = await db
+      .insert(exams)
+      .values(examData)
+      .returning();
+    return exam;
+  }
+
+  async getUserStudyPlans(userId: number): Promise<StudyPlan[]> {
+    return await db.select().from(studyPlans).where(eq(studyPlans.userId, userId));
+  }
+
+  async createStudyPlan(planData: Partial<InsertStudyPlan> & { userId: number; startDate: Date; endDate: Date }): Promise<StudyPlan> {
+    const [plan] = await db
+      .insert(studyPlans)
+      .values(planData)
+      .returning();
+    return plan;
+  }
+
+  async getUserRecommendations(userId: number): Promise<AiRecommendation[]> {
+    return await db.select().from(aiRecommendations).where(eq(aiRecommendations.userId, userId));
+  }
+
+  async createRecommendation(recommendationData: InsertAiRecommendation): Promise<AiRecommendation> {
+    const [recommendation] = await db
+      .insert(aiRecommendations)
+      .values(recommendationData)
+      .returning();
+    return recommendation;
+  }
+}
+
+export const storage = new DatabaseStorage();
