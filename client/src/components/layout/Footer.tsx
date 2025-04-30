@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 
 const Footer = () => {
   return (
-    <footer className="bg-neutral-900 text-white pt-16 pb-8">
+    <footer className="bg-gradient-to-b from-neutral-900 to-black text-white pt-16 pb-8 shadow-lg backdrop-blur-sm backdrop-filter">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Company Info */}
@@ -17,14 +17,14 @@ const Footer = () => {
               Personalized educational content powered by AI to help students achieve their full potential.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-neutral-400 hover:text-white">
-                <i className="ri-facebook-fill"></i>
+              <a href="https://github.com/THEHARSHALCHAUDHARI" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white">
+                <i className="ri-github-fill"></i>
               </a>
-              <a href="#" className="text-neutral-400 hover:text-white">
-                <i className="ri-twitter-fill"></i>
-              </a>
-              <a href="#" className="text-neutral-400 hover:text-white">
+              <a href="https://www.instagram.com/theharshalchaudhari/?__pwa=1" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white">
                 <i className="ri-instagram-fill"></i>
+              </a>
+              <a href="https://wa.me/9011247297" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white">
+                <i className="ri-whatsapp-fill"></i>
               </a>
               <a href="#" className="text-neutral-400 hover:text-white">
                 <i className="ri-linkedin-fill"></i>
@@ -38,7 +38,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><Link href="/"><a className="text-neutral-400 hover:text-white">Home</a></Link></li>
               <li><Link href="/browse"><a className="text-neutral-400 hover:text-white">Learn Now</a></Link></li>
-              <li><Link href="/browse"><a className="text-neutral-400 hover:text-white">Subjects</a></Link></li>
+
               <li><Link href="/login"><a className="text-neutral-400 hover:text-white">Login</a></Link></li>
               <li><Link href="/register"><a className="text-neutral-400 hover:text-white">Sign Up</a></Link></li>
             </ul>
@@ -62,15 +62,17 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start">
                 <i className="ri-mail-line text-neutral-400 mt-1 mr-2"></i>
-                <span className="text-neutral-400">support@edumapai.com</span>
+                <span className="text-neutral-400">theharshalchaudhari@gmail.com</span>
               </li>
               <li className="flex items-start">
                 <i className="ri-phone-line text-neutral-400 mt-1 mr-2"></i>
-                <span className="text-neutral-400">+91 98765 43210</span>
+                <span className="text-neutral-400">+91 9011247297</span>
               </li>
               <li className="flex items-start">
-                <i className="ri-map-pin-line text-neutral-400 mt-1 mr-2"></i>
-                <span className="text-neutral-400">123 Education Lane, Learning Hub, Bangalore - 560001</span>
+                <i className="ri-github-line text-neutral-400 mt-1 mr-2"></i>
+                <a href="https://github.com/THEHARSHALCHAUDHARI" target="_blank" rel="noopener noreferrer" className="text-neutral-400 hover:text-white">
+                  github.com/THEHARSHALCHAUDHARI
+                </a>
               </li>
             </ul>
           </div>

@@ -36,11 +36,6 @@ const Header = () => {
                 Learn Now
               </a>
             </Link>
-            <Link href="/subjects">
-              <a className={`font-medium ${location.includes('/subjects') ? 'text-primary' : 'text-neutral-800 hover:text-primary'} transition-colors`}>
-                Subjects
-              </a>
-            </Link>
             {isAuthenticated && (
               <>
                 <Link href="/dashboard">
