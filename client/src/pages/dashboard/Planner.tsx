@@ -82,7 +82,14 @@ const Planner = () => {
     enabled: true,
   });
 
-  const plannerData: PlannerData = data;
+  // Provide a default value to prevent re-render issues
+  const plannerData: PlannerData = data || {
+    calendar: [],
+    upcomingExams: [],
+    tasks: [],
+    today: { date: new Date().toISOString().split('T')[0], schedule: [] },
+    aiRecommendations: []
+  };
   
   useEffect(() => {
     document.title = 'Smart Planner - EduMap AI';

@@ -55,7 +55,15 @@ const Progress = () => {
     enabled: true,
   });
 
-  const progressData: ProgressStats = data;
+  // Safely handle potentially undefined data to prevent re-render loops
+  const progressData: ProgressStats = data || { 
+    overall: {
+      completionRate: 0,
+      weeklyProgress: [],
+      timeSpent: []
+    },
+    subjects: [] 
+  };
   
   useEffect(() => {
     document.title = 'My Progress - EduMap AI';
