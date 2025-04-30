@@ -12,6 +12,7 @@ interface MediumOption {
   id: string;
   name: string;
   description: string;
+  iconClass: string;
 }
 
 interface MediumSelectModalProps {
@@ -24,18 +25,21 @@ const mediumOptions: MediumOption[] = [
   {
     id: "english",
     name: "English",
-    description: "All content and instructions in English"
+    description: "Content delivered entirely in English language",
+    iconClass: "ri-english-input",
   },
   {
     id: "semi-english",
     name: "Semi-English",
-    description: "Content in English with translations in regional languages"
+    description: "Content delivered in mix of English and regional language",
+    iconClass: "ri-translate-2",
   },
   {
     id: "marathi",
     name: "Marathi",
-    description: "All content and instructions in Marathi"
-  }
+    description: "Content delivered in Marathi language",
+    iconClass: "ri-translate",
+  },
 ];
 
 export function MediumSelectModal({ isOpen, onClose, onSelect }: MediumSelectModalProps) {
@@ -51,9 +55,9 @@ export function MediumSelectModal({ isOpen, onClose, onSelect }: MediumSelectMod
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center">Select Medium</DialogTitle>
+          <DialogTitle className="text-2xl font-bold text-center">Select Language Medium</DialogTitle>
           <DialogDescription className="text-center text-neutral-600">
-            Choose your preferred language for learning
+            Choose your preferred language medium for educational content
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 gap-4 py-4">
@@ -61,15 +65,18 @@ export function MediumSelectModal({ isOpen, onClose, onSelect }: MediumSelectMod
             <Button
               key={medium.id}
               variant={selectedMedium === medium.id ? "default" : "outline"}
-              className={`h-auto flex flex-col items-start p-4 ${
+              className={`h-auto flex items-center p-4 ${
                 selectedMedium === medium.id ? "border-primary bg-primary text-white" : ""
               }`}
               onClick={() => setSelectedMedium(medium.id)}
             >
-              <span className="text-lg font-semibold">{medium.name}</span>
-              <span className={`text-sm mt-1 ${selectedMedium === medium.id ? "text-white/80" : "text-neutral-500"}`}>
-                {medium.description}
-              </span>
+              <i className={`${medium.iconClass} text-2xl mr-3`}></i>
+              <div className="flex flex-col items-start">
+                <span className="text-lg font-semibold">{medium.name}</span>
+                <span className={`text-sm mt-1 ${selectedMedium === medium.id ? "text-white/80" : "text-neutral-500"}`}>
+                  {medium.description}
+                </span>
+              </div>
             </Button>
           ))}
         </div>
