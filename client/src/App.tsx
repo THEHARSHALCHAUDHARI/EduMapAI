@@ -9,6 +9,7 @@ import Login from "@/pages/auth/Login";
 import Register from "@/pages/auth/Register";
 import SubjectBrowser from "@/pages/guest/SubjectBrowser";
 import ContentViewer from "@/pages/guest/ContentViewer";
+import Browse from "@/pages/browse/Browse";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import Progress from "@/pages/dashboard/Progress";
 import Planner from "@/pages/dashboard/Planner";
@@ -22,7 +23,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
-      <Route path="/browse" component={SubjectBrowser} />
+      <Route path="/browse" component={Browse} />
+      <Route path="/subjects" component={SubjectBrowser} />
       <Route path="/content/:id" component={ContentViewer} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/progress" component={Progress} />

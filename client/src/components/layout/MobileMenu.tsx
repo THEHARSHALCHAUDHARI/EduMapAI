@@ -27,7 +27,7 @@ const MobileMenu = ({ isAuthenticated, onClose }: MobileMenuProps) => {
             Learn Now
           </a>
         </Link>
-        <Link href="/browse">
+        <Link href="/subjects">
           <a onClick={onClose} className="block px-3 py-2 rounded-md text-base font-medium text-neutral-800 hover:bg-neutral-100">
             Subjects
           </a>
