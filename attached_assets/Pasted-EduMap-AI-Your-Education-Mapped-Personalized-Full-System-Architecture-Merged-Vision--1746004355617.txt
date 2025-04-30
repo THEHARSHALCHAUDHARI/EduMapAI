@@ -1,0 +1,105 @@
+EduMap AI – "Your Education, Mapped & Personalized."
+
+🔥 Full System Architecture (Merged Vision)
+🧭 Two Modes of Access
+1️⃣ Guest Mode (No Login) → Edu Content Hub
+
+Public access like the “PathShaala” idea.
+
+Anyone can browse syllabus-wise notes, videos, MCQs, PYQs, tricks, etc.
+
+Perfect for SEO, shareability, and student reach.
+
+Menu: Learn Now, Browse by Class, Explore Subject-wise.
+
+2️⃣ Logged-In Mode → Full AI ERP System
+
+Unlocks personalized dashboard.
+
+Tracks user behavior, suggests content, builds plans.
+
+Analytics, reminders, syllabus progress, exam planning, etc.
+
+Menu: Dashboard, My Progress, Smart Planner, Performance Insights.
+
+🧱 Unified Structure Navigation Flow (Public + ERP)
+arduino
+Copy
+Edit
+Board → Medium → Standard/Stream/Branch → Year/Semester → Subject → Chapter → Content
+✅ Auto-categorized after login
+✅ Manual dropdowns if guest user
+
+📚 Per Chapter Content Types
+✅ Short Notes
+
+✅ Diagrams
+
+✅ Embedded Videos
+
+✅ Practice MCQs
+
+✅ Past Year Questions
+
+✅ Tips & Tricks
+
+✅ Formula Sheets
+
+🤖 AI Features (ERP Mode Only)
+Learning Pattern Recognition – What you skip, where you pause, what you redo.
+
+Syllabus Gap Finder – Tracks what’s pending & how critical it is for future.
+
+Smart Content Feed – Daily feed of 3–5 topics you should revise.
+
+Exam Planner – Based on test dates + weak areas = optimized prep calendar.
+
+Auto Progress Tracker – Updates % syllabus completion based on user activity.
+
+🛠 Tech Architecture (Merged Setup)
+
+Layer	Stack
+Frontend	React / Next.js + TailwindCSS
+Backend (ERP Mode)	Python (FastAPI) or Node.js + Express
+Database	Firebase Firestore or PostgreSQL (based on future scaling)
+AI Layer	TensorFlow / PyTorch + GPT APIs
+Storage	Firebase / AWS S3
+Auth & Realtime	Firebase Auth + Notifications
+Task Queue	RabbitMQ / Kafka
+CMS (Optional for UGC / Admin Uploads)	Strapi / Sanity
+💰 Monetization Strategy
+🔓 Guest Mode: Free access to notes/videos = pull massive traffic
+
+🔐 ERP Mode:
+
+Freemium: Smart planner, tracking, and insights locked
+
+Subscription: Full analytics + personalized AI features
+
+Coaching/Publisher partnerships
+
+Data-driven school ERP version for institutions
+
+📱 UX Flows
+Homepage
+
+🎯 CTA 1: “Start Learning Now” → Guest Mode
+
+🔐 CTA 2: “Login for AI-Powered Learning” → ERP Mode
+
+Navbar
+
+Home | Learn Now | Subjects | Login/Signup
+
+If logged in: Dashboard | My Courses | Planner | Progress
+
+✅ Next Steps
+Finalize the sitemap → Public + Logged-in flows combined
+
+Design wireframes → I can do this in Figma-style or sketch clickable flows
+
+Start MVP Dev → Choose backend (Node vs FastAPI), start with public mode
+
+Build AI Models → Simple content suggestion based on skip/complete history
+
+Launch Beta → Get feedback, optimize
