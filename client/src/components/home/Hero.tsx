@@ -13,7 +13,7 @@ const Hero = () => {
             <p className="mt-4 text-lg text-neutral-700 max-w-lg">
               Educational content tailored to your needs with AI-powered learning recommendations and personalized study plans.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-6">
               <Link href="/browse">
                 <a className="px-6 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary-600 transition-colors shadow-sm">
                   Start Learning Now
