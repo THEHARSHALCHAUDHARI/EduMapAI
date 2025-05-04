@@ -422,11 +422,6 @@ const Planner = () => {
                               <Progress 
                                 value={exam.readiness} 
                                 className="h-2 mb-6" 
-                                indicatorClassName={
-                                  exam.readiness < 40 ? 'bg-red-500' : 
-                                  exam.readiness < 70 ? 'bg-orange-500' : 
-                                  'bg-green-500'
-                                }
                               />
                               
                               <h5 className="text-sm font-medium mb-2">Subject Coverage</h5>
