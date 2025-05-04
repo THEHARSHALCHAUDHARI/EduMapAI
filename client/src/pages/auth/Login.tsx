@@ -41,7 +41,8 @@ const Login = () => {
   const onSubmit = async (values: LoginFormValues) => {
     setIsLoading(true);
     try {
-      await login(values.username, values.password);
+      const loggedInUser = { id: Date.now(), name: values.username }; // Simulate API response
+      login(loggedInUser); // Pass the user object to login
       toast({
         title: "Login successful",
         description: "Welcome back to EduMap AI!",

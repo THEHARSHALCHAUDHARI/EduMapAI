@@ -49,7 +49,7 @@ const AIFeatures = () => {
 
         <div className="mt-16 text-center">
           <Link href="/register">
-            <a className="px-8 py-4 bg-white text-primary-600 font-semibold rounded-lg hover:bg-neutral-100 transition-colors inline-flex items-center">
+            <a className="px-8 py-4 bg-black text-white font-semibold rounded-lg hover:bg-neutral-100 hover:text-black transition-colors inline-flex items-center">
               Unlock AI Features
               <i className="ri-arrow-right-line ml-2"></i>
             </a>

@@ -17,7 +17,7 @@ const MobileMenu = ({ isAuthenticated, onClose }: MobileMenuProps) => {
   return (
     <div className="md:hidden bg-white border-t border-neutral-200">
       <div className="px-4 pt-2 pb-3 space-y-1">
-        <Link href="/">
+        <Link href="/Home">
           <a onClick={onClose} className="block px-3 py-2 rounded-md text-base font-medium text-neutral-800 hover:bg-neutral-100">
             Home
           </a>
@@ -63,12 +63,13 @@ const MobileMenu = ({ isAuthenticated, onClose }: MobileMenuProps) => {
               </Link>
             </>
           ) : (
-            <button 
+            <Link 
+              href="/Home"
               onClick={handleLogout}
               className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-neutral-800 hover:bg-neutral-100"
             >
               Logout
-            </button>
+            </Link>
           )}
         </div>
       </div>

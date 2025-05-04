@@ -10,36 +10,57 @@ import { Button } from "@/components/ui/button";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { useToast } from "@/hooks/use-toast";
 
+// import { Dialog } from "@radix-ui/react-dialog";
+
+// interface MediumSelectModalProps {
+//   isOpen: boolean;
+//   onClose: () => void;
+//   onSelect: (mediumId: string) => void;
+// }
+
+// const MediumSelectModal: React.FC<MediumSelectModalProps> = ({ isOpen, onClose, onSelect }) => {
+//   return (
+//     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+//       <Dialog.Content>
+//         {/* Modal content here */}
+//         <button onClick={() => onSelect("medium-id")}>Select Medium</button>
+//       </Dialog.Content>
+//     </Dialog>
+//   );
+// };
+
+// export default MediumSelectModal;
+
 // Sample data for demonstration - in a real implementation, this would come from the API
 const sampleChapters = [
   {
     id: "chapter1",
     title: "Introduction to Subject",
     contentItems: [
-      { id: "content1", title: "Lecture 1.1: Basic Principles", type: "video", duration: 15, completed: true },
-      { id: "content2", title: "Lecture 1.2: History and Development", type: "video", duration: 12 },
-      { id: "content3", title: "Reading Materials: Introduction", type: "notes" },
-      { id: "content4", title: "Quiz: Fundamentals", type: "quiz" },
+      { id: "content1", title: "Lecture 1.1: Basic Principles", type: "video" as "video", duration: 15, completed: true },
+      { id: "content2", title: "Lecture 1.2: History and Development", type: "video" as "video", duration: 12 },
+      { id: "content3", title: "Reading Materials: Introduction", type: "notes" as "notes" },
+      { id: "content4", title: "Quiz: Fundamentals", type: "quiz" as "quiz" },
     ]
   },
   {
     id: "chapter2",
     title: "Core Concepts",
     contentItems: [
-      { id: "content5", title: "Lecture 2.1: Theoretical Framework", type: "video", duration: 18 },
-      { id: "content6", title: "Lecture 2.2: Practical Applications", type: "video", duration: 20 },
-      { id: "content7", title: "Reading Materials: Core Concepts", type: "notes" },
-      { id: "content8", title: "Quiz: Core Concepts", type: "quiz" },
+      { id: "content5", title: "Lecture 2.1: Theoretical Framework", type: "video" as "video", duration: 18 },
+      { id: "content6", title: "Lecture 2.2: Practical Applications", type: "video" as "video", duration: 20 },
+      { id: "content7", title: "Reading Materials: Core Concepts", type: "notes" as "notes" },
+      { id: "content8", title: "Quiz: Core Concepts", type: "quiz" as "quiz" },
     ]
   },
   {
     id: "chapter3",
     title: "Advanced Topics",
     contentItems: [
-      { id: "content9", title: "Lecture 3.1: Advanced Methods", type: "video", duration: 22 },
-      { id: "content10", title: "Lecture 3.2: Case Studies", type: "video", duration: 25 },
-      { id: "content11", title: "Reading Materials: Advanced Topics", type: "notes" },
-      { id: "content12", title: "Quiz: Advanced Applications", type: "quiz" },
+      { id: "content9", title: "Lecture 3.1: Advanced Methods", type: "video" as "video", duration: 22 },
+      { id: "content10", title: "Lecture 3.2: Case Studies", type: "video" as "video", duration: 25 },
+      { id: "content11", title: "Reading Materials: Advanced Topics", type: "notes" as "notes" },
+      { id: "content12", title: "Quiz: Advanced Applications", type: "quiz" as "quiz" },
     ]
   }
 ];
@@ -98,6 +119,7 @@ export default function Browse() {
   const [selectedChapter, setSelectedChapter] = useState<string | null>(null);
   const [selectedContent, setSelectedContent] = useState<string | null>(null);
   const { toast } = useToast();
+
 
   useEffect(() => {
     document.title = "Browse Content - EduMap AI";
@@ -339,7 +361,7 @@ export default function Browse() {
       {/* Selection Modals */}
       <MediumSelectModal
         isOpen={showMediumModal}
-        onClose={() => {}} // Cannot be closed manually - user must select an option
+        onClose={() => {}} // Redirects to /Home when modal is closed
         onSelect={handleMediumSelect}
       />
       

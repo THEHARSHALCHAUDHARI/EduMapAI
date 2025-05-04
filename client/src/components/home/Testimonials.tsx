@@ -3,26 +3,26 @@ const Testimonials = () => {
     {
       id: 1,
       rating: 5,
-      text: "The AI-powered planner helped me optimize my study time. I went from struggling with physics to scoring 92% on my finals. The personalized recommendations were exactly what I needed!",
-      name: "Priya M.",
-      role: "Class 12 Science Student",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&q=80"
+      text: "I was mid-Fortnite with my son when Grandma Ornella burst in about dinner, but I couldn’t focus—EduMap had just dropped a new AI-recommended Chemistry path. The reaction mechanisms? So spicy, I cloned myself five times just to absorb them faster. By dessert, I was balancing redox equations in my head while dodging pureed cabbage. This app’s not a tool—it’s a transformation arc!",
+      name: "Tralalero Tralala",
+      role: "Shark in Sneakers",
+      avatar: "https://m.media-amazon.com/images/I/61B27xd-3oL._AC_SL1500_.jpg"
     },
     {
       id: 2,
       rating: 4.5,
-      text: "The way content is organized makes learning so much easier. I can quickly find what I need, and the practice MCQs help reinforce concepts. The Smart Content Feed feature is a game-changer.",
-      name: "Rahul K.",
-      role: "Engineering Student",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&q=80"
+      text: "Too good. Especially the Mechanics module—pure divine warfare. I understood torque so well I nearly rotated out of existence. Even my sister, Bombombini Gusini, who once thought Newton was a pasta brand, became a physics menace. Together, we finally defeated our ancient enemy, Lirilì Larilà, in a 1v1 on the slopes of Vector Hill. EduMap didn’t just teach us—it forged us.",
+      name: "Bombardiro Crocodilo",
+      role: "B-25 Mitchell with a crocodile head & creation of Demiurge",
+      avatar: "https://static.wikia.nocookie.net/brainrotnew/images/1/10/Bombardiro_Crocodilo.jpg"
     },
     {
       id: 3,
       rating: 5,
-      text: "As a parent, I appreciate how EduMap AI identifies my daughter's learning gaps. The progress tracking gives me peace of mind, and I can see her improvement in real-time. Worth every penny!",
-      name: "Sunita R.",
-      role: "Parent",
-      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&q=80"
+      text: "At first I was just a mossy forest being with a haunted hat, but these AI-powered concept explainers changed my life. The Biology section? So clean, even Slim the frog stopped croaking during mitosis lectures. I went from sobbing in leaf piles to diagramming cell cycles in my sleep. Now I sprint through the forest yelling 'chloroplast supremacy' and honestly, I feel powerful. Worth every penny!",
+      name: "Brr Brr Patapim",
+      role: "reincarnation of the great Sith Lord Darth Plagueis & immortal Patapim",
+      avatar: "https://static.wikia.nocookie.net/brainrotnew/images/f/f7/Brr_Brr_Patapim.png"
     }
   ];
 
@@ -56,7 +56,7 @@ const Testimonials = () => {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-3xl font-bold font-poppins text-neutral-900">What Our Students Say</h2>
           <p className="mt-4 text-lg text-neutral-700">
-            Join thousands of students who have transformed their learning experience with EduMap AI
+            Join thousands of students who transformed their learning experience with EduMap AI
           </p>
         </div>
 

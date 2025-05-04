@@ -35,13 +35,13 @@ interface UserDashboardData {
 
 const Dashboard = () => {
   const { user } = useAuth();
-  
-  const { data, isLoading } = useQuery({
+
+  const { data, isLoading } = useQuery<UserDashboardData>({
     queryKey: ['/api/dashboard'],
     enabled: true,
   });
 
-  const dashboardData: UserDashboardData = data;
+  const dashboardData = data as UserDashboardData;
 
   useEffect(() => {
     document.title = 'My Dashboard - EduMap AI';
@@ -54,7 +54,7 @@ const Dashboard = () => {
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-poppins">My Learning Dashboard</h1>
         <p className="text-neutral-600 mt-2">
-          Welcome back{user ? `, ${user.username}` : ''}! Here's your personalized learning overview
+          Welcome back{user ? `, ${user.name}` : ''}! Here's your personalized learning overview
         </p>
       </div>
 
@@ -188,8 +188,7 @@ const Dashboard = () => {
                           <Progress 
                             value={subject.progress} 
                             className="h-2"
-                            style={{ backgroundColor: `${subject.color}20` }}
-                            indicatorClassName={`bg-[${subject.color}]`}
+                            style={{ backgroundColor: `${subject.color}`, opacity: 0.2 }}
                           />
                         </div>
                       ))}
@@ -308,6 +307,7 @@ const Dashboard = () => {
         </div>
       </div>
     </div>
+    
   );
 };
 

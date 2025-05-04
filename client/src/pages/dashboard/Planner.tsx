@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -79,21 +79,25 @@ const Planner = () => {
   
   const { data, isLoading, error } = useQuery({
     queryKey: ['/api/planner'],
-    enabled: true,
+    enabled: false,
   });
 
   // Provide a default value to prevent re-render issues
-  const plannerData: PlannerData = data || {
+  const plannerData: PlannerData = data as PlannerData || {
     calendar: [],
     upcomingExams: [],
     tasks: [],
     today: { date: new Date().toISOString().split('T')[0], schedule: [] },
-    aiRecommendations: []
+    aiRecommendations: [],
   };
   
   useEffect(() => {
     document.title = 'Smart Planner - EduMap AI';
   }, []);
+
+  useEffect(() => {
+    console.log("useEffect triggered: plannerData", plannerData);
+  }, [plannerData]);
 
   if (error) {
     toast({
@@ -105,21 +109,20 @@ const Planner = () => {
 
   const COLORS = ['#4C6FFF', '#FF7A59', '#28C76F', '#FF9F43', '#EA5455'];
 
-  // Find tasks for selected date
-  const getTasksForSelectedDate = () => {
+  // Memoized derived data
+  const tasksForSelectedDate = useMemo(() => {
     if (!plannerData || !plannerData.tasks || !selectedDate) return [];
     const dateString = selectedDate.toISOString().split('T')[0];
     return plannerData.tasks.filter(task => task.dueDate === dateString);
-  };
+  }, [plannerData, selectedDate]);
 
-  // Get filtered exams based on dropdown selection
-  const getFilteredExams = () => {
+  const filteredExams = useMemo(() => {
     if (!plannerData || !plannerData.upcomingExams) return [];
     if (examFilter === 'all') return plannerData.upcomingExams;
-    
+
     const daysThreshold = parseInt(examFilter);
     return plannerData.upcomingExams.filter(exam => exam.daysLeft <= daysThreshold);
-  };
+  }, [plannerData, examFilter]);
 
   // Mark dates in calendar that have tasks or exams
   const getDateHighlight = (date: Date) => {
@@ -140,6 +143,8 @@ const Planner = () => {
     
     return null;
   };
+
+  console.log("Rendering Planner component", { selectedDate, plannerData });
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
@@ -301,9 +306,9 @@ const Planner = () => {
                 </div>
               ) : (
                 <div>
-                  {getTasksForSelectedDate().length > 0 ? (
+                  {tasksForSelectedDate.length > 0 ? (
                     <div className="space-y-3">
-                      {getTasksForSelectedDate().map((task, index) => (
+                      {tasksForSelectedDate.map((task, index) => (
                         <div 
                           key={index} 
                           className={`p-4 rounded-lg border ${task.completed ? 'bg-neutral-50 border-neutral-200' : 'bg-white border-neutral-200'}`}
@@ -395,7 +400,7 @@ const Planner = () => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {getFilteredExams().map((exam, index) => (
+                  {filteredExams.map((exam, index) => (
                     <Card key={index}>
                       <CardContent className="pt-6">
                         <div className="flex flex-col md:flex-row">
@@ -480,7 +485,7 @@ const Planner = () => {
                     </Card>
                   ))}
                   
-                  {getFilteredExams().length === 0 && (
+                  {filteredExams.length === 0 && (
                     <div className="text-center py-12 text-neutral-500 border border-dashed border-neutral-300 rounded-lg">
                       <i className="ri-calendar-event-line text-4xl mb-2"></i>
                       <p>No upcoming exams in the selected timeframe</p>

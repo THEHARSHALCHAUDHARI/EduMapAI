@@ -26,7 +26,7 @@ const ContentViewer = ({ params }: { params: { id: string } }) => {
   const { toast } = useToast();
   const chapterId = params.id;
 
-  const { data: chapter, isLoading, error } = useQuery({
+  const { data: chapter, isLoading, error } = useQuery<Chapter | null>({
     queryKey: [`/api/chapters/${chapterId}`],
     enabled: true,
   });

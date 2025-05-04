@@ -3,6 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { useAuth } from '@/hooks/useAuth';
 import MobileMenu from './MobileMenu';
 
+
 const Header = () => {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [location] = useLocation();
@@ -17,7 +18,7 @@ const Header = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/Home" className="flex items-center">
             <svg className="h-8 w-8 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 7V5a2 2 0 012-2h14a2 2 0 012 2v2M3 7v12a2 2 0 002 2h14a2 2 0 002-2V7m-2 0H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2z" />
             </svg>
@@ -26,11 +27,37 @@ const Header = () => {
 
           {/* Navigation - Desktop */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link href="/">
+            
+            <div className="hidden md:flex items-center space-x-4">
+            {!isAuthenticated ? (
+              <>
+                <Link href="/Home">
               <a className={`font-medium ${location === '/' ? 'text-primary' : 'text-neutral-800 hover:text-primary'} transition-colors`}>
                 Home
               </a>
             </Link>
+              </>
+            ) : (
+              <>
+                
+              </>
+            )}
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             <Link href="/browse">
               <a className={`font-medium ${location === '/browse' ? 'text-primary' : 'text-neutral-800 hover:text-primary'} transition-colors`}>
                 Learn Now

@@ -9,6 +9,94 @@ const ContentTabs = [
   'Formula Sheets'
 ];
 
+const ContentData: Record<number, { title: string; content: JSX.Element }> = {
+
+  0: {
+    title: "Newton's First Law of Motion - Notes",
+    content: (
+      <>
+        <h3>Newton's First Law of Motion</h3>
+        <p>
+          Newton's First Law, also known as the Law of Inertia, states that an object at rest will stay at rest, and an object in motion will stay in motion with the same speed and direction, unless acted upon by an unbalanced force.
+        </p>
+        <ul>
+          <li>Objects resist changes in motion — this is inertia.</li>
+          <li>More mass = more inertia.</li>
+          <li>No net force → object stays in same state.</li>
+        </ul>
+      </>
+    )
+  },
+  1: {
+    title: "Newton's First Law of Motion - Diagram",
+    content: (
+      <>
+        <h3>Inertia Diagram</h3>
+        <img
+          src="https://media.geeksforgeeks.org/wp-content/uploads/20230615184843/Law-of-Inertia-min.png"
+          alt="Newton's First Law Diagram"
+          className="h-[22rem] rounded-lg shadow-lg"
+        />
+        <p className="mt-4">This diagram illustrates a body moving in uniform motion with zero net external force.</p>
+      </>
+    )
+  },
+  2: {
+    title: "Newton's First Law of Motion - Video",
+    content: (
+      <>
+        <h3>Explainer Video</h3>
+        <div className="aspect-w-16 aspect-h-99">
+          <iframe
+            className="w-[52rem] h-[25rem] rounded-lg"
+            src="https://www.youtube.com/embed/kKKM8Y-u7ds"
+            title="Newton's First Law Video"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </>
+    )
+  },
+  3: {
+    title: "Newton's First Law of Motion - MCQs",
+    content: (
+      <>
+        <h3>Practice MCQs</h3>
+        <ul className="list-disc list-inside space-y-2">
+          <li>Which law is also known as the Law of Inertia?</li>
+          <li>If net force is zero, what is acceleration?</li>
+          <li>Why do seat belts help in sudden braking?</li>
+        </ul>
+      </>
+    )
+  },
+  4: {
+    title: "Newton's First Law of Motion - Past Papers",
+    content: (
+      <>
+        <h3>Previous Exam Questions</h3>
+        <ul className="space-y-2">
+          <li>2021: Define inertia and give 2 real-life examples.</li>
+          <li>2022: State and explain Newton’s 1st law.</li>
+          <li>2023: Explain how mass relates to inertia.</li>
+        </ul>
+      </>
+    )
+  },
+  5: {
+    title: "Newton's First Law of Motion - Formula Sheet",
+    content: (
+      <>
+        <h3>Formula & Key Points</h3>
+        <div className="bg-neutral-100 p-4 rounded-lg text-center font-semibold">
+          ∑F = 0 → a = 0 → v = constant
+        </div>
+        <p className="mt-2">Use this when analyzing bodies in uniform motion or at rest.</p>
+      </>
+    )
+  }
+};
+
 const ContentSample = () => {
   const [activeTab, setActiveTab] = useState(0);
 
@@ -22,16 +110,16 @@ const ContentSample = () => {
           </p>
         </div>
 
-        {/* Content Type Tabs */}
         <div className="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
+          {/* Tabs */}
           <div className="border-b border-neutral-200">
             <div className="flex overflow-x-auto scrollbar-hide">
               {ContentTabs.map((tab, index) => (
                 <button
                   key={index}
-                  className={`px-6 py-4 border-b-2 ${
-                    activeTab === index 
-                      ? 'border-primary text-primary font-medium' 
+                  className={`px-6 py-4 border-b-2 whitespace-nowrap ${
+                    activeTab === index
+                      ? 'border-primary text-primary font-medium'
                       : 'border-transparent text-neutral-600 hover:text-neutral-900'
                   }`}
                   onClick={() => setActiveTab(index)}
@@ -42,10 +130,10 @@ const ContentSample = () => {
             </div>
           </div>
 
-          {/* Content Display Area */}
+          {/* Main Content Area */}
           <div className="p-6">
             <div className="flex flex-col md:flex-row">
-              {/* Content Navigation */}
+              {/* Side Nav */}
               <div className="md:w-1/4 md:pr-6 mb-6 md:mb-0">
                 <h3 className="font-medium text-lg text-neutral-900 mb-4">Physics: Laws of Motion</h3>
                 <ul className="space-y-2">
@@ -82,45 +170,14 @@ const ContentSample = () => {
                 </ul>
               </div>
 
-              {/* Content Display */}
+              {/* Dynamic Content Area */}
               <div className="md:w-3/4 md:pl-6 md:border-l border-neutral-200">
-                <div className="prose max-w-none">
-                  <h3>Newton's First Law of Motion</h3>
-                  <p>
-                    Newton's First Law, also known as the Law of Inertia, states that an object at rest will stay at rest, and an object in motion will stay in motion with the same speed and direction, unless acted upon by an unbalanced force.
-                  </p>
-
-                  <h4>Key Points</h4>
-                  <ul>
-                    <li>Objects naturally resist changes in their state of motion.</li>
-                    <li>The property of resistance to changes in motion is called inertia.</li>
-                    <li>The mass of an object is a measure of its inertia.</li>
-                    <li>In the absence of external forces, objects maintain their velocity.</li>
-                  </ul>
-
-                  <h4>Mathematical Representation</h4>
-                  <p>
-                    When the net force (∑F) on an object is zero, the object's velocity remains constant:
-                  </p>
-                  <div className="bg-neutral-100 p-3 rounded-lg text-center font-medium">
-                    ∑F = 0 → v = constant (or a = 0)
-                  </div>
-
-                  <h4>Real-Life Examples</h4>
-                  <ul>
-                    <li>A passenger moving forward when a bus stops suddenly</li>
-                    <li>Objects sliding off a table cloth when it's quickly pulled away</li>
-                    <li>The motion of a hockey puck on ice</li>
-                  </ul>
-
-                  <div className="mt-6 bg-primary-50 p-4 rounded-lg">
-                    <h4 className="text-primary-700 mb-2">Pro Tip</h4>
-                    <p className="text-neutral-700 text-sm">
-                      Remember that Newton's First Law explains why seat belts are necessary in vehicles. When a car suddenly stops, your body wants to continue moving forward due to inertia.
-                    </p>
-                  </div>
+                <div className="h-[500px] overflow-y-auto prose max-w-none">
+                  <h3>{ContentData[activeTab].title}</h3>
+                  {ContentData[activeTab].content}
                 </div>
 
+                {/* Footer Buttons */}
                 <div className="mt-6 flex justify-between items-center pt-4 border-t border-neutral-200">
                   <button className="text-neutral-600 hover:text-primary flex items-center">
                     <i className="ri-arrow-left-line mr-1"></i>

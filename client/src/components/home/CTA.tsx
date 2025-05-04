@@ -26,14 +26,17 @@ const CTA = () => {
                 </Link>
               </div>
               <p className="mt-6 text-sm text-white/70">
-                No credit card required. Get started in under 2 minutes.
+                No credit card required.
+              </p>
+              <p className="text-sm text-white/70">
+                Get started in under 2 minutes.
               </p>
             </div>
             <div className="md:w-1/2 relative">
               <img 
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=800&q=80" 
+                src="https://cms-article.forbesindia.com/media/images/2020/Sep/img_141583_onlineeducation.jpg" 
                 alt="Students using EduMap AI" 
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover&rounded-tl-2xl rounded-tr-2xl md:rounded-tr-none md:rounded-bl-2xl"
               />
               <div className="absolute inset-0 bg-primary-900/20"></div>
             </div>

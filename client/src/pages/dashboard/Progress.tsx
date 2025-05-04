@@ -50,25 +50,26 @@ const Progress = () => {
   const [activeSubject, setActiveSubject] = useState<string | null>(null);
   const { toast } = useToast();
   
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery<ProgressStats>({
     queryKey: ['/api/progress'],
-    enabled: true,
+    enabled: false,
   });
 
   // Safely handle potentially undefined data to prevent re-render loops
-  const progressData: ProgressStats = data || { 
+  const progressData: ProgressStats = (data as ProgressStats) || {
     overall: {
       completionRate: 0,
       weeklyProgress: [],
-      timeSpent: []
+      timeSpent: [],
     },
-    subjects: [] 
+    subjects: [],
   };
   
   useEffect(() => {
-    document.title = 'My Progress - EduMap AI';
-    
-    if (data && data.subjects && data.subjects.length > 0) {
+    if (
+      data?.subjects?.length &&
+      (activeSubject === null || activeSubject !== data.subjects[0].subject)
+    ) {
       setActiveSubject(data.subjects[0].subject);
     }
   }, [data]);
@@ -87,6 +88,8 @@ const Progress = () => {
   };
 
   const activeSubjectData = getActiveSubjectData();
+
+  console.log("Rendering Progress component", { activeSubject, progressData });
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
